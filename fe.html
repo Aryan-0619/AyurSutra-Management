@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AyurSutra - Panchakarma Management</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f6f9;
+    }
+    nav {
+      background: #007a5c;
+      color: white;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav h2 { margin: 0; }
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 15px;
+    }
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+    }
+    .container { padding: 20px; }
+    .box {
+      max-width: 700px;
+      margin: 30px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    h2 { text-align: center; margin-bottom: 20px; }
+    label { display: block; margin-top: 10px; }
+    input, select, button, textarea {
+      width: 100%; padding: 10px; margin-top: 8px;
+      border-radius: 6px; border: 1px solid #ccc;
+    }
+    button {
+      background: #007a5c; color: white; border: none; cursor: pointer;
+    }
+    button:hover { background: #005f46; }
+    ul.features { list-style: none; padding: 0; }
+    ul.features li {
+      margin: 10px 0;
+      padding: 10px;
+      background: #e6f5f0;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    ul.features li:hover { background: #cdeee1; }
+    #logoutBtn { margin-top: 15px; background: #d9534f; }
+    #logoutBtn:hover { background: #c9302c; }
+    .content-section { display: none; margin-top: 20px; }
+    .content-section.active { display: block; }
+  </style>
+</head>
+<body>
+  <nav>
+    <h2>AyurSutra</h2>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Login</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <!-- Login -->
+    <div class="box" id="loginBox">
+      <h2>Login</h2>
+      <form onsubmit="login(event)">
+        <label>Email:</label>
+        <input type="email" required>
+        <label>Password:</label>
+        <input type="password" required>
+        <label>Login As:</label>
+        <select id="role">
+          <option value="patient">Patient</option>
+          <option value="practitioner">Practitioner</option>
+          <option value="admin">Admin</option>
+        </select>
+        <button type="submit">Login</button>
+      </form>
+    </div>
+
+    <!-- Patient Dashboard -->
+    <div class="box dashboard" id="patientDashboard" style="display:none;">
+      <h2>Patient Dashboard</h2>
+      <ul class="features">
+        <li onclick="showSection('schedule')">📅 Schedule / Modify Appointments</li>
+        <li onclick="showSection('notifications')">🔔 Notifications & Reminders</li>
+        <li onclick="showSection('progress')">📊 Track Therapy Progress</li>
+        <li onclick="showSection('feedback')">📝 Submit Feedback</li>
+        <li onclick="showSection('reports')">📂 Access Therapy Reports</li>
+      </ul>
+      <!-- Sections -->
+      <div id="schedule" class="content-section">
+        <h3>Schedule Appointment</h3>
+        <label>Select Date:</label><input type="date">
+        <label>Select Time:</label><input type="time">
+        <button>Confirm Appointment</button>
+      </div>
+      <div id="notifications" class="content-section">
+        <h3>Notifications</h3>
+        <p>✅ Appointment confirmed for 10th Sept, 10:00 AM</p>
+        <p>⚠ Remember to follow pre-procedure diet plan.</p>
+      </div>
+      <div id="progress" class="content-section">
+        <h3>Therapy Progress</h3>
+        <progress value="60" max="100"></progress> 60% Completed
+      </div>
+      <div id="feedback" class="content-section">
+        <h3>Submit Feedback</h3>
+        <textarea placeholder="Describe your experience..."></textarea>
+        <button>Submit</button>
+      </div>
+      <div id="reports" class="content-section">
+        <h3>Your Therapy Reports</h3>
+        <table border="1" width="100%">
+          <tr><th>Date</th><th>Procedure</th><th>Status</th></tr>
+          <tr><td>01 Sept</td><td>Detox Therapy</td><td>Completed</td></tr>
+          <tr><td>03 Sept</td><td>Rejuvenation</td><td>Pending</td></tr>
+        </table>
+      </div>
+      <button id="logoutBtn" onclick="logout()">Logout</button>
+    </div>
+
+    <!-- Practitioner Dashboard -->
+    <div class="box dashboard" id="practitionerDashboard" style="display:none;">
+      <h2>Practitioner Dashboard</h2>
+      <ul class="features">
+        <li onclick="showSection('plans')">📝 Adjust Therapy Plans</li>
+        <li onclick="showSection('logs')">📊 Review Patient Feedback Logs</li>
+        <li onclick="showSection('analytics')">📈 Medical Analytics</li>
+      </ul>
+      <div id="plans" class="content-section">
+        <h3>Adjust Therapy Plan</h3>
+        <textarea placeholder="Enter updated therapy plan..."></textarea>
+        <button>Save Plan</button>
+      </div>
+      <div id="logs" class="content-section">
+        <h3>Feedback Logs</h3>
+        <p>Patient A: Feeling better after 3rd session.</p>
+        <p>Patient B: Mild side effects reported.</p>
+      </div>
+      <div id="analytics" class="content-section">
+        <h3>Therapy Analytics</h3>
+        <canvas id="therapyChart"></canvas>
+      </div>
+      <button id="logoutBtn" onclick="logout()">Logout</button>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div class="box dashboard" id="adminDashboard" style="display:none;">
+      <h2>Admin Dashboard</h2>
+      <ul class="features">
+        <li onclick="showSection('master')">📅 Master Scheduling</li>
+        <li onclick="showSection('allocation')">👩‍⚕ Practitioner Allocation</li>
+        <li onclick="showSection('performance')">📊 Clinic Performance</li>
+        <li onclick="showSection('billing')">💰 Billing & Reporting</li>
+        <li onclick="showSection('access')">🔑 Role-based Access</li>
+      </ul>
+      <div id="master" class="content-section">
+        <h3>Master Scheduling</h3>
+        <p>View & manage all appointments.</p>
+      </div>
+      <div id="allocation" class="content-section">
+        <h3>Practitioner Allocation</h3>
+        <p>Assign therapists to patients.</p>
+      </div>
+      <div id="performance" class="content-section">
+        <h3>Clinic Performance</h3>
+        <p>Total Sessions This Month: <b>120</b></p>
+      </div>
+      <div id="billing" class="content-section">
+        <h3>Billing Reports</h3>
+        <p>Pending Bills: 5 | Cleared: 45</p>
+      </div>
+      <div id="access" class="content-section">
+        <h3>Role-based Access</h3>
+        <p>Manage roles and permissions.</p>
+      </div>
+      <button id="logoutBtn" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    function login(event) {
+      event.preventDefault();
+      const role = document.getElementById("role").value;
+      document.getElementById("loginBox").style.display = "none";
+
+      if(role === "patient") {
+        document.getElementById("patientDashboard").style.display = "block";
+      } else if(role === "practitioner") {
+        document.getElementById("practitionerDashboard").style.display = "block";
+        loadPractitionerChart();
+      } else {
+        document.getElementById("adminDashboard").style.display = "block";
+      }
+    }
+
+    function logout() {
+      document.querySelectorAll(".dashboard").forEach(d => d.style.display="none");
+      document.getElementById("loginBox").style.display = "block";
+    }
+
+    function showSection(id) {
+      document.querySelectorAll(".content-section").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    function loadPractitionerChart() {
+      const ctx = document.getElementById('therapyChart');
+      new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['Week 1','Week 2','Week 3','Week 4'],
+          datasets: [{
+            label: 'Therapies Completed',
+            data: [5, 8, 12, 9],
+            borderColor: '#007a5c',
+            backgroundColor: '#a4d7c9'
+          }]
+        }
+      });
+    }
+  </script>
+</body>
+</html>
